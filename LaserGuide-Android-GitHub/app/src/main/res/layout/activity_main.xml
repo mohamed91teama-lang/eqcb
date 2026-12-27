@@ -1,0 +1,411 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:keepScreenOn="true"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingBottom="6dp">
+
+        <ImageView
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/ic_logo" />
+
+        <TextView
+            android:id="@+id/tvHeader"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:text="🎯  دليل الليزر"
+            android:textColor="@color/accent"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnSettings"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:backgroundTint="@color/panel_2"
+            android:text="⚙ الإعدادات"
+            android:textColor="@color/text_dim"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- Camera Preview Frame -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#000000">
+
+        <ImageView
+            android:id="@+id/ivCamera"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="Laser Camera"
+            android:scaleType="fitCenter" />
+
+    </FrameLayout>
+
+    <!-- Quick Zoom Toggle + Status Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:background="@color/panel"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="4dp">
+
+        <CheckBox
+            android:id="@+id/cbZoom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:buttonTint="@color/accent"
+            android:text="⭕ تكبير (Zoom 2x)"
+            android:textColor="@color/accent"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/btnCalibrateQuick"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:backgroundTint="@color/panel_2"
+            android:text="⟲ معايرة"
+            android:textColor="@color/accent"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- Scrollable Settings Drawer (hidden by default behind password) -->
+    <ScrollView
+        android:id="@+id/settingsPanel"
+        android:layout_width="match_parent"
+        android:layout_height="260dp"
+        android:layout_marginTop="6dp"
+        android:background="@color/panel"
+        android:padding="10dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Save Button -->
+            <Button
+                android:id="@+id/btnSaveSettings"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:backgroundTint="@color/panel_2"
+                android:text="💾  حفظ الإعدادات"
+                android:textColor="@color/accent"
+                android:textStyle="bold" />
+
+            <!-- Language -->
+            <TextView
+                android:id="@+id/lblLang"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="🌐  اللغة"
+                android:textColor="@color/accent"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <RadioGroup
+                android:id="@+id/rgLang"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/rbAr"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="العربية"
+                    android:textColor="@color/text_primary" />
+
+                <RadioButton
+                    android:id="@+id/rbEn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:buttonTint="@color/accent"
+                    android:checked="true"
+                    android:text="English"
+                    android:textColor="@color/text_primary" />
+            </RadioGroup>
+
+            <!-- OTG Camera Selector -->
+            <TextView
+                android:id="@+id/lblCamera"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="📷  كاميرا OTG"
+                android:textColor="@color/accent"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <Spinner
+                    android:id="@+id/spCamera"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:background="@color/panel_2" />
+
+                <Button
+                    android:id="@+id/btnRefreshCam"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_marginStart="6dp"
+                    android:backgroundTint="@color/panel_2"
+                    android:text="🔄"
+                    android:textColor="@color/accent" />
+            </LinearLayout>
+
+            <!-- White Mask Preview -->
+            <TextView
+                android:id="@+id/lblMaskPreview"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="🔍  معاينة الأبيض"
+                android:textColor="@color/accent"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:id="@+id/ivMask"
+                android:layout_width="160dp"
+                android:layout_height="120dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="4dp"
+                android:background="#000000"
+                android:contentDescription="Mask Preview" />
+
+            <!-- Frame Size -->
+            <TextView
+                android:id="@+id/lblFrameSize"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="📐  أبعاد الشاشة (X × Y)"
+                android:textColor="@color/accent"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/etFrameW"
+                    android:layout_width="0dp"
+                    android:layout_height="38dp"
+                    android:layout_weight="1"
+                    android:background="@color/panel_2"
+                    android:gravity="center"
+                    android:inputType="number"
+                    android:text="720"
+                    android:textColor="@color/accent" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="8dp"
+                    android:text="×"
+                    android:textColor="@color/text_dim" />
+
+                <EditText
+                    android:id="@+id/etFrameH"
+                    android:layout_width="0dp"
+                    android:layout_height="38dp"
+                    android:layout_weight="1"
+                    android:background="@color/panel_2"
+                    android:gravity="center"
+                    android:inputType="number"
+                    android:text="720"
+                    android:textColor="@color/accent" />
+
+                <Button
+                    android:id="@+id/btnApplySize"
+                    android:layout_width="wrap_content"
+                    android:layout_height="38dp"
+                    android:layout_marginStart="6dp"
+                    android:backgroundTint="@color/panel_2"
+                    android:text="تطبيق"
+                    android:textColor="@color/accent" />
+            </LinearLayout>
+
+            <!-- White Tuning -->
+            <TextView
+                android:id="@+id/lblWhiteSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="⚪  ضبط الأبيض"
+                android:textColor="@color/accent"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView android:id="@+id/tvWhiteV" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/text_dim" android:textSize="12sp" />
+            <SeekBar android:id="@+id/sbWhiteV" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="155" />
+
+            <TextView android:id="@+id/tvWhiteS" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/text_dim" android:textSize="12sp" />
+            <SeekBar android:id="@+id/sbWhiteS" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="180" />
+
+            <!-- Red Halo Tuning -->
+            <TextView
+                android:id="@+id/lblRedSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="🔴  ضبط الحدود الحمراء"
+                android:textColor="@color/accent"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <CheckBox
+                android:id="@+id/cbRedBorder"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:buttonTint="@color/red_halo"
+                android:text="🔴  إضافة الحدود الحمراء (الهالة)"
+                android:textColor="@color/red_halo"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView android:id="@+id/tvRedS" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/text_dim" android:textSize="12sp" />
+            <SeekBar android:id="@+id/sbRedS" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="225" />
+
+            <TextView android:id="@+id/tvRedV" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/text_dim" android:textSize="12sp" />
+            <SeekBar android:id="@+id/sbRedV" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="235" />
+
+            <!-- Filtering -->
+            <TextView
+                android:id="@+id/lblFilterSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="🧹  إزالة النقط الصغيرة"
+                android:textColor="@color/accent"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView android:id="@+id/tvMinArea" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/text_dim" android:textSize="12sp" />
+            <SeekBar android:id="@+id/sbMinArea" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="1999" />
+
+            <TextView android:id="@+id/tvRoundness" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/text_dim" android:textSize="12sp" />
+            <SeekBar android:id="@+id/sbRoundness" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="20" />
+
+            <CheckBox
+                android:id="@+id/cbFilterShape"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:buttonTint="@color/accent"
+                android:checked="true"
+                android:text="تفعيل فلتر الاستدارة"
+                android:textColor="@color/text_primary"
+                android:textSize="12sp" />
+
+            <!-- Centering -->
+            <TextView
+                android:id="@+id/lblCentering"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="🎯  السنترة"
+                android:textColor="@color/accent"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView android:id="@+id/tvCenterX" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/text_dim" android:textSize="12sp" />
+            <SeekBar android:id="@+id/sbCenterX" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="720" />
+
+            <TextView android:id="@+id/tvCenterY" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/text_dim" android:textSize="12sp" />
+            <SeekBar android:id="@+id/sbCenterY" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="720" />
+
+            <TextView android:id="@+id/tvRoiRadius" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/text_dim" android:textSize="12sp" />
+            <SeekBar android:id="@+id/sbRoiRadius" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="330" />
+
+            <TextView android:id="@+id/tvDeadband" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/text_dim" android:textSize="12sp" />
+            <SeekBar android:id="@+id/sbDeadband" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" />
+
+            <Button
+                android:id="@+id/btnResetCenter"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_marginTop="6dp"
+                android:backgroundTint="@color/panel_2"
+                android:text="⟲  إعادة ضبط المركز"
+                android:textColor="@color/accent" />
+
+            <Button
+                android:id="@+id/btnCalibrate"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="8dp"
+                android:backgroundTint="@color/panel_2"
+                android:text="⟲  معايرة السنتر (X, Y)"
+                android:textColor="@color/accent"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Live Data Card -->
+    <TextView
+        android:id="@+id/tvInfo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:background="@color/panel"
+        android:fontFamily="monospace"
+        android:padding="8dp"
+        android:text="Waiting for OTG camera..."
+        android:textColor="@color/text_primary"
+        android:textSize="11sp" />
+
+    <!-- Footer credit -->
+    <TextView
+        android:id="@+id/tvCredit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center"
+        android:text="تصميم المهندس محمد طعيمه  |  01093087546"
+        android:textColor="@color/accent"
+        android:textSize="11sp"
+        android:textStyle="bold" />
+
+</LinearLayout>
