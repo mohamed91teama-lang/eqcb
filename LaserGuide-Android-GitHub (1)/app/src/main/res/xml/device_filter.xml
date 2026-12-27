@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- UVC Video / Miscellaneous IAD devices -->
+    <usb-device class="239" subclass="2" />
+    <usb-device class="14" />
+    <!-- Some capture cards / microscopes report class 0 (defined at interface level) -->
+    <usb-device class="0" />
+    <!-- Any generic UVC camera fallback -->
+    <usb-device />
+</resources>
