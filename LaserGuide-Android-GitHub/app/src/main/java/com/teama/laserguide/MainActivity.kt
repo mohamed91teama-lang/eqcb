@@ -621,8 +621,7 @@ class MainActivity : AppCompatActivity() {
                         val wrDx = bx - rCenter.x
                         val wrDy = by - rCenter.y
                         val wrD = sqrt(wrDx * wrDx + wrDy * wrDy)
-                        redInfo = String.format(Locale.US, "
-W↔R: dx %+.1f dy %+.1f (%.1fpx)", wrDx, wrDy, wrD)
+                        redInfo = String.format(Locale.US, "\nW↔R: dx %+.1f dy %+.1f (%.1fpx)", wrDx, wrDy, wrD)
                     }
                     rHull.release()
                 }
@@ -664,9 +663,7 @@ W↔R: dx %+.1f dy %+.1f (%.1fpx)", wrDx, wrDy, wrD)
             val modeLabel = if (useRedBorder) "White+Red" else "White"
             infoText = String.format(
                 Locale.US,
-                "Mode: %s | %dx%d%s
-dx: %+.1f px  dy: %+.1f px  Dist: %.1f px
-Area: %d px² | ROI: %d px | Blobs: %d (✓%d ✗%d)%s",
+                "Mode: %s | %dx%d%s\ndx: %+.1f px  dy: %+.1f px  Dist: %.1f px\nArea: %d px² | ROI: %d px | Blobs: %d (✓%d ✗%d)%s",
                 modeLabel, fw, fh, if (zoomActive) " [Z2x]" else "",
                 ex, ey, dist, hullArea.toInt(), roiR, nTotal, nArea, nShape, redInfo
             )
@@ -679,8 +676,7 @@ Area: %d px² | ROI: %d px | Blobs: %d (✓%d ✗%d)%s",
                 smoothXY = null
             }
             Imgproc.putText(frame, "NO WHITE REGION IN ROI", Point(10.0, 28.0), Imgproc.FONT_HERSHEY_SIMPLEX, 0.7, Scalar(0.0, 60.0, 255.0), 2, Imgproc.LINE_AA)
-            infoText = "Mode: ${if (useRedBorder) "White+Red" else "White"} | ${fw}x${fh}
-No white region in ROI | Blobs: $nTotal (✓$nArea ✗$nShape)"
+            infoText = "Mode: ${if (useRedBorder) "White+Red" else "White"} | ${fw}x${fh}\nNo white region in ROI | Blobs: $nTotal (✓$nArea ✗$nShape)"
         }
 
         // Calibration progress check
